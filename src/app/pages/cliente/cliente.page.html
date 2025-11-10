@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cliente</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="clienteForm" (ngSubmit)="guardar()">
+    <ion-list>
+
+      <ion-item>
+        <ion-input label="Nombre" labelPlacement="stacked" formControlName="nombre" required></ion-input>
+      </ion-item>
+      <ion-item *ngIf="clienteForm.get('nombre')?.invalid && clienteForm.get('nombre')?.touched" lines="none">
+        <ion-text color="danger"><small>El nombre es requerido.</small></ion-text>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="Apellido" labelPlacement="stacked" formControlName="apellido" required></ion-input>
+      </ion-item>
+      <ion-item *ngIf="clienteForm.get('apellido')?.invalid && clienteForm.get('apellido')?.touched" lines="none">
+        <ion-text color="danger"><small>El apellido es requerido.</small></ion-text>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="Email" labelPlacement="stacked" formControlName="email" type="email" required></ion-input>
+      </ion-item>
+      <ion-item *ngIf="clienteForm.get('email')?.invalid && clienteForm.get('email')?.touched" lines="none">
+        <ion-text color="danger">
+          <small *ngIf="clienteForm.get('email')?.hasError('required')">El email es requerido.</small>
+          <small *ngIf="clienteForm.get('email')?.hasError('email')">El formato del email no es válido.</small>
+        </ion-text>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="Nacionalidad" labelPlacement="stacked" formControlName="nacionalidad" required></ion-input>
+      </ion-item>
+      <ion-item *ngIf="clienteForm.get('nacionalidad')?.invalid && clienteForm.get('nacionalidad')?.touched" lines="none">
+        <ion-text color="danger"><small>La nacionalidad es requerida.</small></ion-text>
+      </ion-item>
+
+    </ion-list>
+
+    <ion-button type="submit" [disabled]="clienteForm.invalid" expand="block">
+      Guardar
+    </ion-button>
+  </form>
+</ion-content>
